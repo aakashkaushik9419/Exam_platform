@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>InternDesire - MCQ Assessment</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f1f1;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Watermark using background pattern */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0, 0, 0, 0.03) 0,
+        rgba(0, 0, 0, 0.03) 2px,
+        transparent 2px,
+        transparent 80px
+      ),
+      repeating-linear-gradient(
+        45deg,
+        rgba(0, 0, 0, 0.03) 0,
+        rgba(0, 0, 0, 0.03) 2px,
+        transparent 2px,
+        transparent 80px
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "InternDesire Portal";
+      position: fixed;
+      top: 35%;
+      left: 20%;
+      transform: rotate(-30deg);
+      font-size: 5rem;
+      color: rgba(0, 0, 0, 0.05);
+      z-index: 0;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    header {
+      background: #005eb8;
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      position: relative;
+    }
+
+    .test-title {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .user-info {
+      text-align: right;
+    }
+
+    .container {
+      display: flex;
+      height: calc(100vh - 60px);
+      z-index: 2;
+      position: relative;
+    }
+
+    .question-section {
+      flex: 3;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.85); /* Transparent to reveal watermark */
+      z-index: 2;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 15px;
+    }
+
+    .options {
+      margin-bottom: 20px;
+    }
+
+    .options label {
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .actions button {
+      padding: 10px 20px;
+      border: none;
+      background: #005eb8;
+      color: white;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .sidebar {
+      flex: 1;
+      background: #e9f0f7;
+      border-left: 2px solid #ccc;
+      padding: 20px;
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .question-box {
+      width: 40px;
+      height: 40px;
+      background: white;
+      text-align: center;
+      line-height: 40px;
+      border: 1px solid #005eb8;
+      cursor: pointer;
+    }
+
+    .question-box.active {
+      background: #005eb8;
+      color: white;
+    }
+
+    .legend {
+      font-size: 14px;
+    }
+
+    .timer {
+      font-weight: bold;
+      color: red;
+    }
+
+    #blockScreen {
+      display: none;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1a1a, #000000);
+      color: white;
+      font-size: 2rem;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    #blockScreen h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    #blockScreen p {
+      font-size: 1.2rem;
+      color: #ccc;
+      margin-bottom: 30px;
+    }
+
+    #blockScreen a {
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    #blockScreen a:hover {
+      background: linear-gradient(to right, #0072ff, #0056b3);
+      transform: scale(1.05);
+    }
+
+    /* Hidden Fullscreen Trigger */
+    #fs-trigger {
+      opacity: 0;
+      position: absolute;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Fullscreen Trigger -->
+<button id="fs-trigger" onclick="triggerFullscreen()"></button>
+
+<header>
+  <div class="test-title">InternDesire - MCQ Assessment</div>
+  <div class="user-info">
+    <div>Candidate: <strong>Ravi Kumar</strong></div>
+    <div>Time Left: <span class="timer" id="timer">29:59</span></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="question-section">
+    <div class="question">Q1. What is the capital of France?</div>
+    <div class="options">
+      <label><input type="radio" name="q1"> A. Berlin</label>
+      <label><input type="radio" name="q1"> B. Madrid</label>
+      <label><input type="radio" name="q1"> C. Paris</label>
+      <label><input type="radio" name="q1"> D. Rome</label>
+    </div>
+    <div class="actions">
+      <button>Save & Next</button>
+      <button style="background:#ff9800;">Mark for Review</button>
+      <button style="background:#757575;">Clear Response</button>
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h3>Question Palette</h3>
+    <div class="question-grid">
+      <div class="question-box active">1</div>
+      <div class="question-box">2</div>
+      <div class="question-box">3</div>
+      <div class="question-box">4</div>
+      <div class="question-box">5</div>
+      <div class="question-box">6</div>
+      <div class="question-box">7</div>
+      <div class="question-box">8</div>
+      <div class="question-box">9</div>
+      <div class="question-box">10</div>
+    </div>
+    <div class="legend">
+      <p><span style="background:#005eb8; padding: 4px 8px; color:white;">&nbsp;</span> Answered</p>
+      <p><span style="background:#ff9800; padding: 4px 8px;">&nbsp;</span> Marked</p>
+      <p><span style="background:#f1f1f1; padding: 4px 8px;">&nbsp;</span> Not Visited</p>
+    </div>
+  </div>
+</div>
+
+<div id="blockScreen" style="display:none; flex;">
+  <h1>⚠ Test Disabled</h1>
+  <p>You have switched tabs multiple times.<br>Test has been auto-terminated.</p>
+  <a href="https://exam.interndesire.com">⬅ Back to Home</a>
+</div>
+
+<script>
+  function triggerFullscreen() {
+    let docElm = document.documentElement;
+    if (docElm.requestFullscreen) {
+      docElm.requestFullscreen();
+    } else if (docElm.mozRequestFullScreen) {
+      docElm.mozRequestFullScreen();
+    } else if (docElm.webkitRequestFullScreen) {
+      docElm.webkitRequestFullScreen();
+    } else if (docElm.msRequestFullscreen) {
+      docElm.msRequestFullscreen();
+    }
+  }
+
+  window.onload = function () {
+    setTimeout(() => {
+      document.getElementById("fs-trigger").click();
+    }, 300);
+  };
+
+  let time = 29 * 60 + 59;
+  const timerEl = document.getElementById('timer');
+  setInterval(() => {
+    if (time <= 0) return;
+    time--;
+    const mins = Math.floor(time / 60);
+    const secs = time % 60;
+    timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }, 1000);
+
+  let tabSwitchCount = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) {
+      tabSwitchCount++;
+      if (tabSwitchCount === 1) {
+        alert("⚠️ Warning: Please avoid switching tabs. One more attempt will disable your test.");
+      } else if (tabSwitchCount > 1) {
+        document.getElementById("blockScreen").style.display = "flex";
+      }
+    }
+  });
+</script>
+
+</body>
+</html>

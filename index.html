@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InternDesire Test Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body, html {
+      height: 100%;
+      scroll-behavior: smooth;
+      background: #0f2027;
+      color: white;
+    }
+
+    header.hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 1000px;
+      text-align: center;
+      background: linear-gradient(145deg, #0f2027, #203a43, #2c5364);
+    }
+
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      animation: slideIn 1s ease-out forwards;
+    }
+
+    p.subtitle {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin-bottom: 40px;
+      color: #ddd;
+      animation: fadeIn 2s ease-out forwards;
+    }
+
+    .cta-button {
+      padding: 15px 30px;
+      background: linear-gradient(to right, #0072ff, #00c6ff);
+      border: none;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .cta-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .background-3d {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: url('https://cdn.pixabay.com/photo/2020/07/24/08/15/code-5434416_960_720.jpg') no-repeat center center/cover;
+      opacity: 0.2;
+      z-index: 0;
+    }
+
+    .overlay {
+      position: absolute;
+      height: 100%;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    section:nth-child(even) {
+      background-color: #1b2a36;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #00c6ff;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .feature-card {
+      background: #203a43;
+      border-radius: 15px;
+      padding: 30px;
+      width: 280px;
+      transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .feature-card h3 {
+      color: #00c6ff;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #ccc;
+    }
+
+    footer {
+      background: #0f2027;
+      text-align: center;
+      padding: 30px 20px;
+      color: #888;
+      font-size: 0.9rem;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(-100px) rotateY(10deg);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) rotateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="background-3d"></div>
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <h1>Welcome to InternDesire Test Portal</h1>
+      <p class="subtitle">Experience a futuristic online examination platform with DSA coding, MCQs, tab switch protection, and more.</p>
+      <a href="login.php"><button class="cta-button">Start Your Test</button></a>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>Portal Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>MCQ Tests</h3>
+        <p>Practice multiple-choice questions for placement and aptitude tests with instant evaluation.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Live Coding</h3>
+        <p>Write, compile, and run code directly in the browser using Judge0 API with test case validation.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Tab Monitoring</h3>
+        <p>Secure exam environment with tab-switch detection and warning alerts to prevent cheating.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Auto Fullscreen</h3>
+        <p>Test launches in fullscreen mode automatically to create distraction-free exam conditions.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Realtime Results</h3>
+        <p>Get instant feedback and test scores right after submission or upon test completion.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Admin Dashboard</h3>
+        <p>Manage questions, view submissions, and monitor candidate activities from a unified panel.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 InternDesire Test Portal | Developed by Sajal Saxena
+  </footer>
+</body>
+</html>

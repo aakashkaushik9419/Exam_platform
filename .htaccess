@@ -1,0 +1,17 @@
+
+RewriteEngine on
+RewriteCond %{THE_REQUEST} /([^.]+)\.html [NC]
+RewriteRule ^ /%1 [NC,L,R]
+ 
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^ %{REQUEST_URI}.html [NC,L]
+
+RewriteEngine On
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://exam.interndesire.com/$1 [R,L]
+
+ErrorDocument 400 /Error
+ErrorDocument 401 /Error
+ErrorDocument 403 /Error
+ErrorDocument 404 /Error
+ErrorDocument 500 /Error
